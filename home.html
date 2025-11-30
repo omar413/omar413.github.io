@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CheckClick</title>
+</head>
+<body>
+    <h2>Your Check List</h2>
+    <ul id="mylist"></ul>
+    <input type="text" id="item" placeholder="Add something...">
+    <button onclick="addItem()">Add</button>
+    <button onclick="clearItem">Clear all</button>
+
+    <script>
+        function addItem(){
+            var text= document.getElementById("item").value;
+            if(text.trim()=="") return;
+            var li=document.createElement("li");
+            var checkbox=document.createElement("input");
+            checkbox.type="checkbox";
+            var label=document.createElement("span");
+            label.textContent=" "+ text;
+            li.appendChild(checkbox);
+            li.appendChild(label);
+            document.getElementById("mylist").appendChild(li);
+            document.getElementById("item").value="";
+        }
+        function clearItem(){
+            document.getElementById("mylist").value="";
+        }
+    </script>
+</body>
+</html>
